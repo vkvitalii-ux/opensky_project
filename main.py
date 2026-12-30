@@ -1,4 +1,4 @@
-from config import get_db_params
+from src.config import get_db_params
 from src.api_client import NominatimAPI, OpenSkyAPI
 from src.db_manager import DBManager
 
@@ -79,7 +79,7 @@ def user_interaction(db_manager: DBManager) -> None:
                 )
 
         elif choice == "5":
-            keyword = input("Введите ключевое слово (позывной или страну): ").strip()
+            keyword = input("Введите ключевое слово: ").strip()
             rows = db_manager.get_aeroplanes_with_keyword(keyword)
             if not rows:
                 print("По вашему запросу ничего не найдено.")

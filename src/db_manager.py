@@ -2,10 +2,10 @@ import psycopg2
 
 
 class DBManager:
-    """Класс для управления таблицами, записи и выборки данных из PostgreSQL."""
+    """Класс для управления таблицами и данными в PostgreSQL."""
 
     def __init__(self, db_params: dict) -> None:
-        """Инициализирует подключение к базе данных по переданным параметрам."""
+        """Инициализирует подключение к базе данных."""
         self.conn = psycopg2.connect(**db_params)
         self.cur = self.conn.cursor()
 
@@ -97,7 +97,9 @@ class DBManager:
             FROM aeroplanes;
         """)
         result = self.cur.fetchone()
-        return round(result[0], 2) if result and result[0] is not None else None
+        if result and result[0] is not None:
+            return round(result[0], 2)
+        return None
 
     def get_aeroplanes_with_higher_speed(self) -> list:
         """Возвращает список воздушных судов со скоростью выше средней."""
